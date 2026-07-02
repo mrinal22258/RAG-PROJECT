@@ -1,0 +1,16 @@
+AegisRAG-Engine Technical Specification
+=======================================
+
+AegisRAG-Engine is a lightweight, local-first retrieval-augmented generation (RAG) backend framework designed to execute entirely on air-gapped consumer or enterprise systems. It provides semantic search functionality over PDF, Word (DOCX), and text (TXT) documents without needing internet connectivity, external APIs, or proprietary models.
+
+Key Core Components:
+1. PDF and Document Processor: Utilizes the `pypdf` library to parse documents page-by-page. For DOCX files, it leverages the `python-docx` parser to segment elements.
+2. Character-based Text Chunker: Implements a sliding window chunking algorithm. The default parameters are a chunk size of 500 characters and a chunk overlap of 50 characters, ensuring semantic cohesion between contiguous chunks.
+3. Embeddings Manager: Uses the `sentence-transformers` library to load the `all-MiniLM-L6-v2` model. This model converts chunked text into dense 384-dimensional floating-point vectors.
+4. Vector Store Manager: Utilizes the FAISS (Facebook AI Similarity Search) IndexFlatIP index for high-speed inner product search. Since embeddings are L2 normalized, inner product search represents standard cosine similarity.
+5. Retriever Interface: Formulates user queries, generates standard 384-dimensional query embeddings, and searches the FAISS index to return the top-k highest scoring chunks with metadata.
+
+Design Constraints:
+- 100% Offline: No outbound API calls are made during document processing, embedding, or query-time retrieval.
+- Memory Efficient: Fits within standard CPU environments. The memory usage for storing index tables is minimal, enabling sub-millisecond retrieval times.
+- Cross-platform: Fully compatible with Windows, macOS, and standard Linux distributions.
