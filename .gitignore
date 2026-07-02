@@ -36,6 +36,8 @@ env/
 # FAISS generated local indexes (except the folder structure)
 indexes/*
 !indexes/.gitkeep
+session_indexes/
+indexes_temp/
 
 # Local outputs (except the folder structure)
 outputs/*
