@@ -13,6 +13,11 @@ python_version: 3.10
 
 # AegisRAG-Engine — Offline Document RAG
 
+## 🌐 Live Demo
+
+**Try the application here:**  
+👉 https://huggingface.co/spaces/mrinal22258/aegis-rag-engine
+
 AegisRAG-Engine is a local-first, offline retrieval system designed to ingest, chunk, and index text documents (PDFs, DOCX, TXT files) into a high-performance vector store, completely independent of external APIs or cloud-based large language models (LLMs).
 
 This repository is built for enterprise on-premise deployments or air-gapped environments where data privacy is paramount.
